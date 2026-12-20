@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaMart | Galaxy Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">✦ NOVA<span>MART</span></a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="top-nav">
+      <button class="nav-button" data-view="home">Home</button>
+      <button class="nav-button" data-view="orders">Orders</button>
+      <button class="nav-button" data-view="dashboard">Account</button>
+      <button class="nav-button cart-nav" data-view="cart">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="homeView" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE UNIVERSE OF SHOPPING</p>
+          <h1>Discover more.<br><span>Shop beyond limits.</span></h1>
+          <p>Explore everyday essentials, smart gadgets and more — all in one place.</p>
+          <button class="button primary" id="shopNowBtn">Explore products</button>
+        </div>
+        <div class="hero-orb" aria-hidden="true"><span>✦</span></div>
+      </section>
+
+      <section class="auth-strip panel">
+        <div>
+          <h2>Welcome to NovaMart</h2>
+          <p>Sign in to view your account, save your cart and track orders on this demo store.</p>
+        </div>
+        <div class="auth-actions">
+          <button class="button primary" id="showLoginBtn">Sign in</button>
+          <button class="button secondary" id="showRegisterBtn">Create account</button>
+        </div>
+      </section>
+
+      <section id="productsSection" class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Popular products</h2></div>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="category-row" id="categoryRow">
+          <button class="category active" data-category="All">All</button>
+          <button class="category" data-category="Electronics">Electronics</button>
+          <button class="category" data-category="Fashion">Fashion</button>
+          <button class="category" data-category="Home">Home</button>
+          <button class="category" data-category="Books">Books</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </section>
+
+    <section id="loginView" class="view hidden">
+      <div class="form-card panel">
+        <p class="eyebrow">YOUR NOVAMART ACCOUNT</p>
+        <h1>Sign in</h1>
+        <form id="loginForm">
+          <label>Email<input id="loginEmail" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="loginPassword" type="password" required minlength="4" placeholder="Enter password"></label>
+          <button class="button primary full" type="submit">Sign in</button>
+        </form>
+        <p class="form-note">Demo sign-in only. Do not use a real password.</p>
+        <p>New here? <button class="text-button" id="loginToRegister">Create an account</button></p>
+      </div>
+    </section>
+
+    <section id="registerView" class="view hidden">
+      <div class="form-card panel">
+        <p class="eyebrow">JOIN NOVAMART</p>
+        <h1>Create account</h1>
+        <form id="registerForm">
+          <label>Full name<input id="registerName" type="text" required placeholder="Your name"></label>
+          <label>Email<input id="registerEmail" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="registerPassword" type="password" required minlength="4" placeholder="Create a demo password"></label>
+          <button class="button primary full" type="submit">Create account</button>
+        </form>
+        <p class="form-note">This prototype stores demo account details only in this browser.</p>
+        <p>Already registered? <button class="text-button" id="registerToLogin">Sign in</button></p>
+      </div>
+    </section>
+
+    <section id="cartView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h1>Your shopping cart</h1></div></div>
+      <div class="two-column">
+        <div class="panel"><div id="cartItems"></div></div>
+        <aside class="panel summary">
+          <h2>Order summary</h2>
+          <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">₹0.00</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong id="deliveryFee">₹0.00</strong></div>
+          <hr>
+          <div class="summary-line total"><span>Total</span><strong id="cartTotal">₹0.00</strong></div>
+          <button class="button primary full" id="checkoutBtn">Proceed to checkout</button>
+          <button class="button secondary full" data-view="home">Continue shopping</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="checkoutView" class="view hidden">
+      <p class="eyebrow">ALMOST THERE</p><h1>Checkout</h1>
+      <div class="two-column checkout-layout">
+        <form id="checkoutForm" class="panel">
+          <h2>Delivery details</h2>
+          <label>Full name<input id="customerName" type="text" required></label>
+          <label>Mobile number<input id="customerPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
+          <label>Delivery address<textarea id="customerAddress" rows="3" required placeholder="House number, street, city, PIN code"></textarea></label>
+          <h2 class="payment-title">Payment method</h2>
+          <label class="payment-choice"><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label>
+          <label class="payment-choice"><input type="radio" name="payment" value="Google Pay (demo)"> Google Pay (demo)</label>
+          <label class="payment-choice"><input type="radio" name="payment" value="PhonePe (demo)"> PhonePe (demo)</label>
+          <p class="form-note">UPI choices are display-only in this prototype. No real payment is collected. Never enter a UPI PIN here.</p>
+          <button class="button primary full" type="submit">Place demo order</button>
+        </form>
+        <aside class="panel summary">
+          <h2>Order summary</h2>
+          <div id="checkoutSummary"></div>
+          <div class="summary-line total"><span>Total</span><strong id="checkoutTotal">₹0.00</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ordersView" class="view hidden">
+      <p class="eyebrow">YOUR PURCHASES</p><h1>Order history</h1>
+      <div id="ordersList" class="stack"></div>
+    </section>
+
+    <section id="dashboardView" class="view hidden">
+      <p class="eyebrow">YOUR SPACE</p><h1>Account dashboard</h1>
+      <div class="dashboard-grid">
+        <aside class="panel account-menu">
+          <div class="avatar" id="avatarInitial">G</div>
+          <h2 id="accountName">Guest</h2>
+          <p id="accountEmail" class="muted">Not signed in</p>
+          <button class="menu-link" data-view="orders">📦 My orders</button>
+          <button class="menu-link" data-view="cart">🛒 Shopping cart</button>
+          <button class="menu-link" data-view="settings">⚙ Settings</button>
+          <button class="menu-link" id="logoutBtn">↪ Sign out</button>
+        </aside>
+        <div class="panel">
+          <h2>Account overview</h2>
+          <div class="stats-grid">
+            <div class="stat-card"><span>Orders placed</span><strong id="orderCount">0</strong></div>
+            <div class="stat-card"><span>Cart items</span><strong id="dashboardCartCount">0</strong></div>
+          </div>
+          <h2 class="subheading">Quick access</h2>
+          <div class="quick-links">
+            <button class="button secondary" data-view="orders">View orders</button>
+            <button class="button secondary" data-view="cart">Open cart</button>
+            <button class="button secondary" data-view="settings">Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsView" class="view hidden">
+      <p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1>
+      <div class="panel settings-panel">
+        <label class="setting-row">Galaxy theme <input id="themeToggle" type="checkbox" checked></label>
+        <label class="setting-row">Order notifications (demo) <input id="notificationToggle" type="checkbox" checked></label>
+        <p class="form-note">Preferences are saved in this browser.</p>
+        <button class="button secondary" data-view="dashboard">Back to dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand">✦ NOVA<span>MART</span></div>
+    <p>Galaxy-inspired shopping demo. Not affiliated with Amazon.</p>
+    <p class="form-note">Demo checkout only — connect a secure backend and approved payment provider before accepting real orders or payments.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
